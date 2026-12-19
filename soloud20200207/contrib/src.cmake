@@ -102,6 +102,34 @@ if (SOLOUD_BACKEND_NULL)
 	add_definitions(-DWITH_NULL)
 endif()
 
+if (SOLOUD_BACKEND_MINIAUDIO)
+	add_definitions (-DWITH_MINIAUDIO)
+
+	set (BACKENDS_SOURCES
+		${BACKENDS_SOURCES}
+		${BACKENDS_PATH}/miniaudio/soloud_miniaudio.cpp
+	)
+
+	if (APPLE)
+		find_library (COREFOUNDATION_FRAMEWORK CoreFoundation)
+		find_library (COREAUDIO_FRAMEWORK CoreAudio)
+		find_library (AUDIOTOOLBOX_FRAMEWORK AudioToolbox)
+		set (LINK_LIBRARIES
+			${LINK_LIBRARIES}
+			${COREFOUNDATION_FRAMEWORK}
+			${COREAUDIO_FRAMEWORK}
+			${AUDIOTOOLBOX_FRAMEWORK}
+		)
+	elseif (UNIX AND NOT ANDROID)
+		set (LINK_LIBRARIES
+			${LINK_LIBRARIES}
+			dl
+			pthread
+			m
+		)
+	endif()
+endif()
+
 if (SOLOUD_BACKEND_SDL2)
 	find_package (SDL2 REQUIRED)
 	include_directories (${SDL2_INCLUDE_DIR})
