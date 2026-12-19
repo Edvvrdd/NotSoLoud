@@ -1,0 +1,48 @@
+# Local agent & tracking docs
+AGENTS.md
+CHANGELIST.md
+
+# Build outputs
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+*.cmake
+!soloud20200207/contrib/**/*.cmake
+compile_commands.json
+
+# Compiled binaries & objects
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.pch
+
+# Visual Studio / IDEs / Editors
+.vs/
+.vscode/
+.idea/
+.cache/
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.filters
+*.user
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+
+# OS junk
+.DS_Store
+Thumbs.db
