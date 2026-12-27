@@ -1,8 +1,9 @@
+#include <cmath>
 #include "raylib.h"
 
-#define SOLOUD_NO_ASSERTS // avoids soloud.h pulling in <windows.h> (collides with raylib's Rectangle/CloseWindow/ShowCursor)
-#include "soloud.h"
-#include "soloud_sfxr.h"
+// TODO (NotSoLoud Step 1 — Include):
+//   Once `nsl_sandbox` links `notsoloud` in CMake, include ONLY the public facade:
+//   #include "notsoloud/AudioEngine.h"
 
 int main()
 {
@@ -23,14 +24,11 @@ int main()
     constexpr int kCoinCount = sizeof(coinPositions) / sizeof(coinPositions[0]);
     constexpr float kCoinRadius = 12.0f;
 
-    SoLoud::Soloud soloud;
-    soloud.init();
-
-    SoLoud::Sfxr jumpSfx;
-    jumpSfx.loadPreset(SoLoud::Sfxr::JUMP, 42);
-
-    SoLoud::Sfxr coinSfx;
-    coinSfx.loadPreset(SoLoud::Sfxr::COIN, 7);
+    // TODO (NotSoLoud Step 2 — Init & Load Sound Files):
+    //   nsl::AudioEngine audio;
+    //   audio.Init();
+    //   nsl::SoundHandle jumpSound = audio.LoadSound("assets/jump.ogg");
+    //   nsl::SoundHandle coinSound = audio.LoadSound("assets/coin.ogg");
 
     InitWindow(kWinSize, kWinSize, "NotSoLoud Sandbox");
     SetTargetFPS(60);
@@ -45,6 +43,9 @@ int main()
         float dt = GetFrameTime();
         if (dt > 0.05f) dt = 0.05f;
 
+        // TODO (NotSoLoud Step 3 — Per-Frame Engine Update):
+        //   audio.Update(dt);
+
         vel.x = 0.0f;
         if (IsKeyDown(KEY_A)) vel.x -= kMoveSpeed;
         if (IsKeyDown(KEY_D)) vel.x += kMoveSpeed;
@@ -53,7 +54,9 @@ int main()
         {
             vel.y = kJumpVel;
             grounded = false;
-            soloud.play(jumpSfx);
+
+            // TODO (NotSoLoud Step 4 — Trigger Jump Sound):
+            //   audio.PlaySound(jumpSound);
         }
 
         vel.y += kGravity * dt;
@@ -74,8 +77,8 @@ int main()
         float distSq = cdx * cdx + cdy * cdy;
         if (distSq < kBallRadius * kBallRadius)
         {
-            float overlapX = (platform.width * 0.5f + kBallRadius) - fabsf(ball.x - (platform.x + platform.width * 0.5f));
-            float overlapY = (platform.height * 0.5f + kBallRadius) - fabsf(ball.y - (platform.y + platform.height * 0.5f));
+            float overlapX = (platform.width * 0.5f + kBallRadius) - std::fabs(ball.x - (platform.x + platform.width * 0.5f));
+            float overlapY = (platform.height * 0.5f + kBallRadius) - std::fabs(ball.y - (platform.y + platform.height * 0.5f));
             if (overlapY <= overlapX)
             {
                 if (ball.y < platform.y + platform.height * 0.5f)
@@ -114,7 +117,9 @@ int main()
         float hitDist = kBallRadius + kCoinRadius;
         if (dx * dx + dy * dy <= hitDist * hitDist)
         {
-            soloud.play(coinSfx);
+            // TODO (NotSoLoud Step 4 — Trigger Coin Sound):
+            //   audio.PlaySound(coinSound);
+
             coinIndex = (coinIndex + 1) % kCoinCount;
         }
 
@@ -134,6 +139,9 @@ int main()
     }
 
     CloseWindow();
-    soloud.deinit();
+
+    // TODO (NotSoLoud Step 5 — Shutdown):
+    //   audio.Shutdown();
+
     return 0;
 }

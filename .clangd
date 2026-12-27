@@ -1,6 +1,9 @@
 CompileFlags:
   Add:
     - -std=c++17
-    - -ID:/NotSoLoud/soloud20200207/include
-    - -ID:/NotSoLoud/build/_deps/raylib-src/src
+    - -ID:/NotSoLoud/include
+    - -ID:/NotSoLoud/vendor/soloud/include
+    - -ID:/NotSoLoud/vendor/soloud/src/backend/miniaudio
+    - -ID:/NotSoLoud/vendor/steamaudio/include
+    - -ID:/NotSoLoud/vendor/tinysoundfont
     - -DWITH_MINIAUDIO

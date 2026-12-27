@@ -4,13 +4,13 @@ CHANGELIST.md
 
 # Build outputs
 build/
+sandbox/build/
 out/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
 CMakeUserPresets.json
 *.cmake
-!soloud20200207/contrib/**/*.cmake
 compile_commands.json
 
 # Compiled binaries & objects
